@@ -123,3 +123,33 @@ body > main {
 @media (max-width: 800px) {
   #abyss-mist { opacity: .73; }
 }
+
+/* Purchase links in the cover and on either side of the gallery. */
+.buy-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 6% clamp(40px, 5vw, 64px);
+}
+.hero .buy-links { justify-content: flex-start; margin: 28px 0 0; }
+.buy-links a {
+  display: grid;
+  place-items: center;
+  min-height: 50px;
+  padding: 12px 20px;
+  border: 1px solid var(--copper);
+  background: var(--copper);
+  color: var(--ink);
+  font: 14px/1.5 var(--display);
+  text-decoration: none;
+  transition: background .2s, border-color .2s;
+}
+.buy-links a + a { background: #d3c0e1; border-color: #d3c0e1; }
+.buy-links a:hover, .buy-links a:focus-visible {
+  background: var(--paper);
+  border-color: var(--paper);
+}
+@media (max-width: 480px) {
+  .buy-links a { flex: 1 1 140px; padding-inline: 8px; }
+}

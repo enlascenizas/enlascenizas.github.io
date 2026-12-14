@@ -16,14 +16,24 @@ for (const [name, content] of Object.entries(files)) {
     '$1<a class="abyss-nav" href="' + prefix + 'en-el-abismo/">En el Abismo</a>'
   );
   if (name === 'index.html' || name === 'en-las-cenizas-es/index.html') {
-    html = html.replace(
-      '<div class="hero-actions">',
-      '<a class="abyss-release" href="' + prefix + 'en-el-abismo/"><span class="release-label">Novedad</span><span>Ya disponible <strong>En el Abismo</strong></span><span aria-hidden="true">↗</span></a><div class="hero-actions">'
-    );
+    const buy = '<a class="button buy" href="https://devir.es/en-las-cenizas" target="_blank" rel="noopener">Comprar en Devir</a>';
+    const buyRow = '<div class="buy-row">' + buy + '</div>';
+    const release = '<a class="abyss-release" href="' + prefix + 'en-el-abismo/"><span class="release-label">Novedad</span><span>Ya disponible <strong>En el Abismo</strong></span><span aria-hidden="true">↗</span></a>';
+    html = html
+      .replace('<div class="hero-actions">', '$&' + buy)
+      .replace('<a class="scroll-cue"', release + '$&')
+      .replace('<section class="section original-section chapter original-gallery"', buyRow + '$&')
+      .replace('<section class="section original-section chapter original-contact"', buyRow + '$&');
   }
-  files[name] = html.replaceAll('site.css?v=eldritch-8', 'site.css?v=eldritch-9');
+  files[name] = html.replaceAll('site.css?v=eldritch-8', 'site.css?v=eldritch-10');
 }
 files['site.css'] += `
+.original-hero .hero-actions{flex-wrap:wrap}
+.buy-row{display:flex;justify-content:center;padding:clamp(24px,4vw,48px) 6%}
+.button.buy{background:#d6c598;border-color:#d6c598;color:#171717}
+.button.buy:hover,.button.buy:focus-visible{background:var(--paper);border-color:var(--paper);color:#171717}
+@media(max-width:480px){.original-hero .hero-actions{flex-direction:column;align-items:center;gap:10px}.original-hero .button{width:min(100%,240px)}}
+@media print{.buy-row{display:none}}
 /* New release, styled to sit alongside the original cover. */
 .header nav>a.abyss-nav{color:var(--gold)}
 .abyss-release{position:relative;z-index:1;display:inline-flex;align-items:center;gap:18px;margin:30px 0 0;padding:14px 22px;border:1px solid #b8a47780;background:linear-gradient(110deg,#101315ed,#34223be0);color:var(--paper);text-decoration:none;font:17px/1.5 var(--display);box-shadow:0 8px 30px #0003;transition:border-color .2s,background .2s}
