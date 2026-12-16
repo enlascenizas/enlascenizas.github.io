@@ -6,7 +6,6 @@ on:
       - '*.zip'
       - 'redesign.cjs'
       - 'en-el-abismo/**'
-      - 'foldmancer/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 permissions:
@@ -35,9 +34,6 @@ jobs:
           node --check redesign.cjs
           node redesign.cjs _site
           python3 .github/scripts/cache-itch-images.py
-          node --check foldmancer/foldmancer.js
-          test -f foldmancer/index.html
-          cp -R foldmancer _site/
           node --check _site/site.js
           node --check _site/en-el-abismo/abismo.js
       - uses: actions/configure-pages@v5
